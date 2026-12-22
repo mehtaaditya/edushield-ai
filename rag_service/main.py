@@ -60,7 +60,7 @@ TOP_K = 5
 MIN_SCORE = 0.20
 OUT_OF_SCOPE_REPLY = "I can help with questions about this course's materials. What would you like to know?"
 
-app = FastAPI(title="Moodle Course RAG API", docs_url=None, redoc_url=None)
+app = FastAPI(title="EduShield AI RAG API", docs_url=None, redoc_url=None)
 
 
 class SourcePermission(BaseModel):

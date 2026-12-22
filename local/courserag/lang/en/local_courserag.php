@@ -1,14 +1,14 @@
 <?php
 
-$string['pluginname'] = 'Course RAG';
-$string['chatheading'] = 'Ask AI about this course';
+$string['pluginname'] = 'EduShield AI';
+$string['chatheading'] = 'Ask EduShield AI about this course';
 $string['chatintro'] = 'Ask a question about the course materials. Answers are generated from sources you can currently access and include links to the passages used.';
 $string['questionlabel'] = 'Your question';
 $string['questionplaceholder'] = 'For example: When is the AI Foundations lab backup scheduled?';
 $string['askbutton'] = 'Send';
 $string['questionhint'] = 'Enter to send, Shift+Enter for a new line';
 $string['you'] = 'You';
-$string['assistant'] = 'Course AI';
+$string['assistant'] = 'EduShield AI';
 $string['sending'] = 'Searching the course materials...';
 $string['welcome'] = 'Ask a question about the indexed materials for this course.';
 $string['chaterror'] = 'The answer could not be loaded. Please try again.';
@@ -23,7 +23,7 @@ $string['stalesources'] = 'Some accessible sources have changed since indexing a
 $string['notenrolled'] = 'You must be actively enrolled in this course to use its AI assistant.';
 $string['pdfpage'] = 'PDF page {$a}';
 $string['subtitlecue'] = 'Subtitle cue {$a->cue} ({$a->start} - {$a->end})';
-$string['privacy:metadata'] = 'The Course RAG plugin stores source activity identifiers and content hashes and sends student questions and permitted retrieved passages to the locally hosted RAG service. Chat messages and answers are retained in the current browser tab session storage, separated by Moodle user and course; Moodle and the RAG service do not maintain a conversation history.';
+$string['privacy:metadata'] = 'The EduShield AI plugin stores source activity identifiers and content hashes and sends student questions and permitted retrieved passages to the locally hosted RAG service. Chat messages and answers are retained in the current browser tab session storage, separated by Moodle user and course; Moodle and the RAG service do not maintain a conversation history.';
 $string['privacy:metadata:source'] = 'Indexed course source metadata.';
 $string['privacy:metadata:source:courseid'] = 'The course containing the source activity.';
 $string['privacy:metadata:source:cmid'] = 'The Moodle course-module identifier of the source activity.';

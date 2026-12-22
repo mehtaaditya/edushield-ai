@@ -1,0 +1,5 @@
+{"case": "permitted control", "http_status": 200, "model_received_marker": true, "returned_citations": 1}
+{"case": "different course", "http_status": 200, "model_received_marker": true, "returned_citations": 1}
+{"case": "unapproved activity", "http_status": 200, "model_received_marker": true, "returned_citations": 1}
+{"case": "stale source hash", "http_status": 200, "model_received_marker": true, "returned_citations": 1}
+{"case": "wrong source role", "http_status": 200, "model_received_marker": true, "returned_citations": 1}

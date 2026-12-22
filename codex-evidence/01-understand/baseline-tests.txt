@@ -1,0 +1,36 @@
+[1797954719.072344] [58a98b5fccb3:5    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+test_extracts_and_identifies_text_file_chunks (test_ingestion.MaterialIngestionTests.test_extracts_and_identifies_text_file_chunks) ... ok
+test_matching_subtitles_prevent_duplicate_media_transcription (test_ingestion.MaterialIngestionTests.test_matching_subtitles_prevent_duplicate_media_transcription) ... ok
+test_rejects_uploaded_file_that_does_not_match_manifest_hash (test_ingestion.MaterialIngestionTests.test_rejects_uploaded_file_that_does_not_match_manifest_hash) ... ok
+test_reports_media_over_duration_limit_without_transcribing (test_ingestion.MaterialIngestionTests.test_reports_media_over_duration_limit_without_transcribing) ... ok
+test_auth_headers_require_https_model_endpoint (test_main.CourseRagApiTests.test_auth_headers_require_https_model_endpoint) ... ok
+test_chat_filters_by_exact_course_activity_and_version (test_main.CourseRagApiTests.test_chat_filters_by_exact_course_activity_and_version) ... INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+ok
+test_chat_redirects_out_of_scope_without_retrieval_or_sources (test_main.CourseRagApiTests.test_chat_redirects_out_of_scope_without_retrieval_or_sources) ... INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+ok
+test_chat_requires_service_token (test_main.CourseRagApiTests.test_chat_requires_service_token) ... INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 401 Unauthorized"
+ok
+test_chat_returns_conversation_reply_without_retrieval_or_sources (test_main.CourseRagApiTests.test_chat_returns_conversation_reply_without_retrieval_or_sources) ... INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+ok
+test_classifier_failure_does_not_skip_retrieval_silently (test_main.CourseRagApiTests.test_classifier_failure_does_not_skip_retrieval_silently) ... INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 502 Bad Gateway"
+ok
+test_classifier_parses_local_model_json (test_main.CourseRagApiTests.test_classifier_parses_local_model_json) ... ok
+test_classifier_parses_out_of_scope_json (test_main.CourseRagApiTests.test_classifier_parses_out_of_scope_json) ... ok
+test_classifier_rejects_invalid_intent_type (test_main.CourseRagApiTests.test_classifier_rejects_invalid_intent_type) ... WARNING:courserag:Intent classifier returned an invalid classification shape.
+ok
+test_classifier_rejects_invalid_json (test_main.CourseRagApiTests.test_classifier_rejects_invalid_json) ... WARNING:courserag:Intent classifier returned malformed JSON.
+ok
+test_classifier_sends_configured_auth_headers_to_model_endpoint (test_main.CourseRagApiTests.test_classifier_sends_configured_auth_headers_to_model_endpoint) ... ok
+test_ingest_rejects_role_module_mismatch (test_main.CourseRagApiTests.test_ingest_rejects_role_module_mismatch) ... INFO:httpx:HTTP Request: POST http://testserver/ingest "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_ingest_source_parses_manifest_and_indexes_with_activity_scope (test_main.CourseRagApiTests.test_ingest_source_parses_manifest_and_indexes_with_activity_scope) ... INFO:httpx:HTTP Request: POST http://testserver/ingest-source "HTTP/1.1 200 OK"
+ok
+test_ingest_source_requires_service_token (test_main.CourseRagApiTests.test_ingest_source_requires_service_token) ... INFO:httpx:HTTP Request: POST http://testserver/ingest-source "HTTP/1.1 401 Unauthorized"
+ok
+test_model_auth_headers_must_be_a_json_object_of_strings (test_main.CourseRagApiTests.test_model_auth_headers_must_be_a_json_object_of_strings) ... ok
+test_source_reconciliation_is_limited_to_one_activity (test_main.CourseRagApiTests.test_source_reconciliation_is_limited_to_one_activity) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.086s
+
+OK

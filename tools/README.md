@@ -57,7 +57,7 @@ It does not index learner-generated forum posts, assignment submissions, quiz at
      php /var/www/html/admin/cli/purge_caches.php
    ```
 
-2. In **Site administration > Plugins > Local plugins > Course RAG**, select the courses to index. Course `2` (AI Foundations) is preserved as the initial selection when upgrading from the single-course setting.
+2. In **Site administration > Plugins > Local plugins > EduShield AI**, select the courses to index. Course `2` (AI Foundations) is preserved as the initial selection when upgrading from the single-course setting.
 3. After Moodle is installed, enable the Moodle cron container. It polls once a minute; Moodle runs the course scan every five minutes and also processes queued dashboard actions:
 
    ```sh

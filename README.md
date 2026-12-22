@@ -1,10 +1,12 @@
-# Moodle on Docker for EC2
+# EduShield AI
 
-A Dockerized Moodle learning platform and an early-stage, course-scoped RAG (retrieval-augmented generation) implementation. The deployment uses Moodle 5.3.1, PHP 8.3, MariaDB 11.4, and Caddy for HTTPS. The image includes the Steadyframe Academy child theme, based on Moodle Boost. Moodle's code is baked into the image; Moodle data and database files use persistent Docker volumes.
+**Permission-aware, self-hosted RAG for Moodle learning management systems.**
+
+EduShield AI is a course-scoped retrieval-augmented generation (RAG) assistant integrated with a Dockerized Moodle learning platform. The deployment uses Moodle 5.3.1, PHP 8.3, MariaDB 11.4, and Caddy for HTTPS. The image includes the Steadyframe Academy child theme, based on Moodle Boost. Moodle's code is baked into the image; Moodle data and database files use persistent Docker volumes.
 
 ## Product overview and current state
 
-The Moodle site contains AI Foundations, IT Security, and Finance courses. AI Foundations is the first course with a source-grounded chatbot. On an enabled course homepage or activity view with current registered RAG sources, an enrolled learner with the required capability sees a separate **Ask AI about this course** launcher in the lower-right corner. The same browser tab restores a separate conversation for each Moodle user and course as they move between that course's homepage and activities.
+The Moodle site contains AI Foundations, IT Security, and Finance courses. AI Foundations is the first course with a source-grounded chatbot. On an enabled course homepage or activity view with current registered RAG sources, an enrolled learner with the required capability sees a separate **Ask EduShield AI about this course** launcher in the lower-right corner. The same browser tab restores a separate conversation for each Moodle user and course as they move between that course's homepage and activities.
 
 The chat path is:
 
@@ -60,7 +62,7 @@ The Moodle plugin stores activity identifiers and source hashes, not chat histor
 
 ## Automated course-material indexing
 
-The `local/courserag` plugin indexes one or more configured Moodle courses. Site administrators select courses under **Site administration > Plugins > Local plugins > Course RAG**; the existing AI Foundations course remains selected after upgrade. A Moodle scheduled task scans enabled courses every five minutes; Moodle cron must be running for scheduled scans and dashboard-triggered work to execute.
+The `local/courserag` plugin indexes one or more configured Moodle courses. Site administrators select courses under **Site administration > Plugins > Local plugins > EduShield AI**; the existing AI Foundations course remains selected after upgrade. A Moodle scheduled task scans enabled courses every five minutes; Moodle cron must be running for scheduled scans and dashboard-triggered work to execute.
 
 Editing teachers and managers with `local/courserag:manageindex` see **Course material indexing** in each enabled course's **More** menu. The dashboard can queue a full run, retry an individual failed activity, and include or exclude supported activities from indexing. Exclusions immediately prevent chat retrieval and are removed from Qdrant on the next indexing run. It also shows the 30 most recent runs, per-source status, embedded/removed chunk counts, and extraction errors. A completed `indexed` status means extraction, embedding, Qdrant upsert, and source-catalog update succeeded. Visible activities that are removed or hidden are deleted from Qdrant and Moodle's current source catalog. Unsupported and fixed-exclusion activities cannot be enabled through source controls.
 
@@ -75,7 +77,7 @@ docker compose exec -T --user www-data moodle php /var/www/html/admin/cli/upgrad
 docker compose --profile cron up -d cron
 ```
 
-These commands update the Moodle and RAG API services without starting Ollama. The database, Qdrant, and configured model endpoint must be available. Select courses in Moodle's Course RAG settings and open an enabled course as an editing teacher or manager to use its dashboard. The RAG API, Whisper model cache, Qdrant, and Moodle data all remain inside Docker services and persistent volumes.
+These commands update the Moodle and RAG API services without starting Ollama. The database, Qdrant, and configured model endpoint must be available. Select courses in Moodle's EduShield AI settings and open an enabled course as an editing teacher or manager to use its dashboard. The RAG API, Whisper model cache, Qdrant, and Moodle data all remain inside Docker services and persistent volumes.
 
 Qdrant and the RAG API have no published host ports; the RAG API uses a separate egress network for the configured model endpoint and Whisper downloads. Qdrant's anonymous usage telemetry is disabled. The Moodle-to-RAG API token is stored in the ignored `.env` file and shared only between the Moodle and RAG API containers. In the recommended cloud setup, questions and retrieved passages travel from EC2 through an authenticated Cloudflare Tunnel to the local model host; Cloudflare terminates the public HTTPS connection, so review its data-handling terms before sending course content.
 
